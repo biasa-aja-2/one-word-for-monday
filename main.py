@@ -1,9 +1,9 @@
 """One Word for Monday: write the replacement name to entry.txt.
 
-The word is "Firstday": a single word, no spaces, that reads as a real
-weekday name. It says what Monday is -- the first day of the working
-week -- in a brisk, easy-to-say form that drops straight into any
-sentence where "Monday" would go: "See you on Firstday", "Firstday
+The word is "Firstday": one word, no spaces, shaped like a real weekday
+name (First + day, mirroring Monday's own compound form). It names Monday
+by its position -- the first day of the working week -- so it slots into
+any sentence where "Monday" would go: "See you on Firstday", "Firstday
 morning", "Happy Firstday".
 
 Pure Python standard library. Deterministic: the same word every run.
@@ -20,6 +20,8 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(WORD)
+    print(f"Wrote {WORD!r} to {path} "
+          f"({len(WORD)} characters, within the 1-20 character limit)")
 
 
 if __name__ == "__main__":
